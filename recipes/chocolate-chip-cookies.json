@@ -1,0 +1,31 @@
+{
+  "name": "Chocolate Chip Cookies",
+  "source": null,
+  "image": "chocolate-chip-cookies.jpg",
+  "ingredients": [
+    {
+      "section": null,
+      "items": [
+        "1 cup butter, softened",
+        "3/4 cup brown sugar",
+        "3/4 cup white sugar",
+        "2 eggs",
+        "3 cups flour",
+        "1 teaspoon baking soda",
+        "1 teaspoon salt",
+        "1 tablespoon vanilla",
+        "1 package chocolate chips"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": null,
+      "items": [
+        "Cream the butter with the sugars. Add the eggs and vanilla.",
+        "Sift the flour with the baking soda and salt. Mix in, then add the chocolate chips.",
+        "Bake at 350°F for 10-15 minutes."
+      ]
+    }
+  ]
+}
