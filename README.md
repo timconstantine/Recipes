@@ -6,6 +6,7 @@ data as JSON-LD.
 
 - `recipes/*.json`: one file per recipe; the file name becomes the URL
 - `build.py`: checks the recipes and writes the site to `docs/` (`python3 build.py`)
+- `add_photo.py`: shrinks a photo and strips its metadata for publishing
 - `docs/`: the generated site; don't edit by hand
 
 GitHub Pages serves the `docs/` folder on `main`:

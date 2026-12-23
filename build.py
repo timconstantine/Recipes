@@ -15,6 +15,21 @@ REQUIRED = {"name", "ingredients", "steps"}
 OPTIONAL = {"description", "source", "yield", "prepMinutes", "cookMinutes",
             "totalMinutes", "image", "notes"}
 
+# Left as written inside ingredient lines. Single letters are also left alone,
+# because "t" (teaspoon) and "T" (tablespoon) mean different amounts.
+LOWERCASE = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "of", "on",
+             "or", "per", "plus", "the", "to", "with",
+             "g", "kg", "mg", "ml", "cl", "dl", "oz", "lb", "lbs", "tsp", "tbsp", "cm", "mm"}
+
+
+def title_case(text):
+    def fix(match):
+        word = match.group()
+        if len(word) == 1 or word in LOWERCASE:
+            return word
+        return word[0].upper() + word[1:]
+    return re.sub(r"[^\W\d_]+(?:['\u2019][^\W\d_]+)*", fix, text)
+
 
 def load(path):
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", path.stem):
@@ -36,6 +51,8 @@ def load(path):
             raise ValueError(f"{key} must be a positive whole number or null")
     if r.get("image") and not (SRC / "images" / r["image"]).is_file():
         raise ValueError(f"image not found: recipes/images/{r['image']}")
+    for group in r["ingredients"]:
+        group["items"] = [title_case(i) for i in group["items"]]
     r["slug"] = path.stem
     r["url"] = f"{BASE_URL}{path.stem}/"
     if not r.get("totalMinutes") and r.get("prepMinutes") and r.get("cookMinutes"):
@@ -57,7 +74,8 @@ def json_ld(r):
         "image": [f"{BASE_URL}images/{r['image']}"] if r.get("image") else None,
         "recipeYield": r.get("yield"),
         "recipeIngredient": flat(r["ingredients"]),
-        "recipeInstructions": [{"@type": "HowToStep", "text": s} for s in flat(r["steps"])],
+        "recipeInstructions": [{"@type": "HowToStep", "text": f"{n}. {s}"}
+                               for n, s in enumerate(flat(r["steps"]), 1)],
     }
     for key, prop in (("prepMinutes", "prepTime"), ("cookMinutes", "cookTime"),
                       ("totalMinutes", "totalTime")):
@@ -74,11 +92,13 @@ def minutes(n):
 
 
 def groups_html(groups, tag):
-    out = []
+    out, number = [], 1
     for g in groups:
         if g.get("section"):
             out.append(f"<h3>{escape(g['section'])}</h3>")
-        out.append(f"<{tag}>" + "".join(f"<li>{escape(i)}</li>" for i in g["items"]) + f"</{tag}>")
+        start = f' start="{number}"' if tag == "ol" and number > 1 else ""
+        number += len(g["items"])
+        out.append(f"<{tag}{start}>" + "".join(f"<li>{escape(i)}</li>" for i in g["items"]) + f"</{tag}>")
     return "\n".join(out)
 
 
