@@ -1,0 +1,33 @@
+{
+  "name": "Drop Biscuits",
+  "source": "Adapted from a printed cookbook",
+  "yield": "1 dozen biscuits",
+  "ingredients": [
+    {
+      "section": null,
+      "items": [
+        "1/2 cup shortening",
+        "2 cups all-purpose flour",
+        "1 tablespoon sugar",
+        "3 teaspoons baking powder",
+        "1 teaspoon salt",
+        "1 cup milk"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "section": null,
+      "items": [
+        "Heat the oven to 450°F and grease a cookie sheet.",
+        "Combine the flour, sugar, baking powder and salt. Cut in the shortening with a pastry blender until it looks like fine crumbs.",
+        "Stir in the milk to make a soft, sticky dough.",
+        "Drop spoonfuls of dough onto the cookie sheet.",
+        "Bake 10-12 minutes, until golden brown. Take the biscuits off the cookie sheet right away."
+      ]
+    }
+  ],
+  "notes": [
+    "If you use self-rising flour, leave out the baking powder and salt."
+  ]
+}
